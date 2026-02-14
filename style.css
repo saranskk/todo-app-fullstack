@@ -1,0 +1,359 @@
+/* ===== CSS Variables for Light & Dark Modes ===== */
+:root {
+    --bg-color: #f4f4f4;
+    --container-bg: white;
+    --text-color: #333;
+    --input-border: #ddd;
+    --task-bg: #f9f9f9;
+    --task-hover: #f0f0f0;
+    --shadow: rgba(0,0,0,0.1);
+    --button-green: #28a745;
+    --button-green-hover: #218838;
+    --button-red: #dc3545;
+    --button-red-hover: #c82333;
+    --priority-high-bg: #dc3545;
+    --priority-medium-bg: #ffc107;
+    --priority-low-bg: #28a745;
+    --due-date-bg: #e9ecef;
+    --overdue-bg: #fff3cd;
+}
+
+.dark-mode {
+    --bg-color: #1a1a1a;
+    --container-bg: #2d2d2d;
+    --text-color: #f0f0f0;
+    --input-border: #444;
+    --task-bg: #3d3d3d;
+    --task-hover: #4d4d4d;
+    --shadow: rgba(255,255,255,0.1);
+    --button-green: #2e7d32;
+    --button-green-hover: #1e5a20;
+    --button-red: #b71c1c;
+    --button-red-hover: #8e1515;
+    --priority-high-bg: #b71c1c;
+    --priority-medium-bg: #b26a00;
+    --priority-low-bg: #1e5a20;
+    --due-date-bg: #4d4d4d;
+    --overdue-bg: #5c4b1f;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color:linear-gradient( 109deg,  rgba(160,24,80,1) 11.2%, rgba(201,138,75,1) 81.7% );
+    margin: 0;
+    background:linear-gradient( 109deg,  rgba(160,24,80,1) 11.2%, rgba(201,138,75,1) 81.7% );
+    padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: var(--container-bg);
+    background:radial-gradient( circle farthest-corner at 10% 20%,  rgba(214,137,248,1) 0%, rgba(246,228,193,1) 90.1% );;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px var(--shadow);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* Header with dark mode button */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.dark-mode-btn {
+    padding: 8px 12px;
+    background-color: var(--task-bg);
+    color: var(--text-color);
+    border: 1px solid var(--input-border);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.dark-mode-btn:hover {
+    background-color: var(--task-hover);
+    transform: scale(1.05);
+}
+
+/* Form */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input[type="text"], select, input[type="date"] {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px;
+    border: 1px solid var(--input-border);
+    border-radius: 3px;
+    background-color: var(--container-bg);
+    color: var(--text-color);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+button {
+    padding: 10px 15px;
+    background-color: var(--button-green);
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 5px var(--shadow);
+}
+
+form button[type="submit"]:hover {
+    background-color: var(--button-green-hover);
+}
+
+/* Task List */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: var(--task-bg);
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 5px solid transparent;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    animation: slideIn 0.3s ease;
+}
+
+li:hover {
+    background-color: var(--task-hover);
+    transform: translateX(5px);
+    box-shadow: 0 2px 5px var(--shadow);
+}
+
+/* Priority Colors */
+li.priority-HIGH {
+    border-left-color: var(--priority-high-bg);
+}
+li.priority-MEDIUM {
+    border-left-color: var(--priority-medium-bg);
+}
+li.priority-LOW {
+    border-left-color: var(--priority-low-bg);
+}
+
+/* Completed Task Animation */
+.completed-task {
+    animation: strikeFade 0.5s ease forwards;
+}
+
+@keyframes strikeFade {
+    0% {
+        text-decoration: none;
+        opacity: 1;
+    }
+    50% {
+        text-decoration: line-through;
+        opacity: 0.7;
+    }
+    100% {
+        text-decoration: line-through;
+        opacity: 0.5;
+    }
+}
+
+li span {
+    flex: 1;
+    color: var(--text-color);
+}
+
+li span.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+/* Tooltip Container */
+li span[data-tooltip] {
+    position: relative;
+    cursor: help;
+}
+
+li span[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    background: var(--container-bg);
+    color: var(--text-color);
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px var(--shadow);
+    border: 1px solid var(--input-border);
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+.priority-badge {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: bold;
+    color: rgb(27, 24, 24);
+    background-color: var(--priority-medium-bg);
+}
+
+.priority-HIGH .priority-badge {
+    background-color: var(--priority-high-bg);
+}
+.priority-MEDIUM .priority-badge {
+    background-color: var(--priority-medium-bg);
+}
+.priority-LOW .priority-badge {
+    background-color: var(--priority-low-bg);
+}
+
+.due-date {
+    font-size: 12px;
+    background: var(--due-date-bg);
+    padding: 3px 8px;
+    border-radius: 3px;
+    transition: background-color 0.3s;
+}
+
+.due-date:hover {
+    background-color: var(--task-hover);
+    cursor: pointer;
+}
+
+/* Overdue task highlight */
+.overdue {
+    background-color: var(--overdue-bg) !important;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--container-bg);
+    padding: 20px;
+    border-radius: 5px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    color: var(--text-color);
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-danger {
+    background-color: var(--button-red);
+}
+
+.btn-danger:hover {
+    background-color: var(--button-red-hover);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    li:hover {
+        transform: none;
+    }
+    button:hover {
+        transform: none;
+    }
+}
+
+/* Better spacing */
+li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+}
+
+li span {
+    flex: 1;
+}
+
+.due-date {
+    background: #e9ecef;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.delete-btn {
+    padding: 5px 12px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
+    transform: scale(1.05);
+}
